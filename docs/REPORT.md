@@ -230,6 +230,16 @@ Run 2 is cheaper mainly because the playbook was already in the prompt cache, no
 | 1,000 contracts | $22–26 |
 | 10,000 contracts | $220–260 |
 
+**By platform.** The same measured tokens (run 2), priced for each ecosystem. Cloud auditors are priced on the local model's token counts, so treat their part as an estimate until a live run on each account. `cr compare` and the portal's cost page reproduce these figures.
+
+| Platform | Reviewer | Auditor | Per contract | 220 / month | 1,000 / month | 10,000 / month |
+|---|---|---|---|---|---|---|
+| Snazer OS | Claude Sonnet 5.5, Anthropic API | Qwen 3.5 9B, local GPU | $0.0217 | $4.78 | $22 | $217 |
+| Microsoft | Claude Sonnet 5.5 on Foundry | GPT-5.4 mini on Foundry | $0.0276 | $6.07 | $28 | $276 |
+| AWS (London) | Claude Sonnet 5.5 on Bedrock, `eu-west-2` in-region | Amazon Nova Pro | $0.0307 | $6.75 | $31 | $307 |
+
+The AWS figure uses the in-region (London) rate, which carries a 10% premium over Bedrock's global endpoint; that premium is the price of keeping processing in the UK. Managed guardrails add little: about three text units per NDA (mean contract 2,421 characters) is roughly $0.00075 per contract on Bedrock Guardrails and $0.0011 on Azure Content Safety.
+
 **The local auditor.** No per-call price. Assuming the GPU draws about 250 W for about 30 seconds per contract at 25p per kWh, that is about 0.05p per contract; this is an estimate, not a measurement. The hidden costs are the hardware and that one office machine is a single point of failure.
 
 **Alternative auditor.** Using Claude Haiku 5.5 as the second model would cost about $0.0007 per contract at the auditor's measured token counts. It is cheap, but it gives up two things: the second opinion leaves the building, and both models come from the same family, so their mistakes are more likely to coincide.
@@ -243,9 +253,14 @@ Run 2 is cheaper mainly because the playbook was already in the prompt cache, no
 | Claude Sonnet 5.5 (Anthropic API; same rate on Foundry) | 2.00 | 10.00 | 0.10 | yes |
 | Claude Haiku 5.5 | 0.10 | 0.50 | 0.01 | yes |
 | Local Qwen on own GPU | 0 marginal | 0 marginal | | yes |
-| Claude Sonnet 5.5 on Bedrock | partner pricing | | | to confirm |
-| GPT-5 mini on Foundry, Amazon Nova Pro | | | | to confirm |
-| Bedrock Guardrails | about $0.10–0.15 per 1,000 text units | | | to confirm |
+| Claude Sonnet 5.5 on Bedrock, London in-region | 2.20 | 11.00 | 0.11 | yes (AWS Price List API) |
+| Claude Sonnet 5.5 on Bedrock, global endpoint | 2.00 | 10.00 | 0.10 | yes (AWS Price List API) |
+| GPT-5.4 mini on Foundry (Global, UK South) | 0.75 | 4.50 | 0.075 | yes (Azure Retail Prices API) |
+| Amazon Nova Pro, London | 1.13 | 4.52 | | yes (AWS Price List API) |
+| Bedrock Guardrails | $0.15 content filter, $0.10 sensitive information, per 1,000 text units | | | yes (AWS Price List API) |
+| Azure AI Content Safety, text | $0.375 per 1,000 text records | | | yes (Azure Retail Prices API) |
+
+Cloud prices were read from the providers' machine-readable price lists on 16 December 2026. GPT-5 mini lists only a priority-processing meter on Foundry, so the Azure auditor is GPT-5.4 mini.
 
 **What the subscription hides.** A plain `claude -p` call from a developer's machine carried about 121,000 tokens of the developer's own tool context and would have cost $0.48 at list price for a one-word answer. Isolating the call (no tools, no MCP servers, no settings, empty working folder) cut the overhead to about 1,500 tokens. In production the reviewer should be a direct API call: no CLI overhead, and the playbook (the same every time) cached so repeat reads cost a twentieth of the input rate.
 
@@ -269,14 +284,14 @@ The pipeline code, prompts, guardrails, playbook and evals are identical. Only t
 | PII redaction | Regex pseudonymiser in-process (next: Presidio, local) | Azure AI Language PII | Bedrock Guardrails sensitive-information filter, or Comprehend |
 | Injection screen | Pattern screen + delimiter neutralising | Content Safety Prompt Shields | Bedrock Guardrails prompt-attack filter |
 | Reviewer model | Claude Sonnet 5.5 | Claude Sonnet 5.5 on Foundry | Claude Sonnet 5.5 on Bedrock |
-| Auditor model | Qwen 3.5 9B, local GPU | OpenAI model on Foundry | Amazon Nova via Converse |
+| Auditor model | Qwen 3.5 9B, local GPU | GPT-5.4 mini on Foundry | Amazon Nova Pro via Converse |
 | Gate and flow | Python, on a workstation | Container Apps or Functions | Lambda + Step Functions |
 | Human approval | Hub approval card / Telegram | Teams Adaptive Card via Power Automate | Step Functions `waitForTaskToken` + Slack or Teams |
 | Audit storage | Hash-chained JSONL | Immutable Blob (WORM) + Purview | S3 Object Lock + CloudTrail |
 | Evals | Gold set + false-GREEN gate | Foundry evaluations + same gold set | Bedrock model evaluation + same gold set |
 | Identity and secrets | Env vars on one machine | Entra ID managed identity + Key Vault | IAM roles + KMS + Secrets Manager |
 | Residency | Auditor on-device; reviewer via Anthropic API (US pin only) | Region per deployment (UK South) | Region per call (eu-west-2) |
-| Cost per contract | measured, section 7 | Claude part same as Anthropic API; auditor price to confirm | to confirm |
+| Cost per contract | $0.022 (measured, section 7) | about $0.028 | about $0.031 in London |
 
 **When to choose which**
 
