@@ -1,6 +1,6 @@
 # USD per million tokens. `verified: false` means the figure has not been confirmed against the
 # provider's live page; cost.py prints "to confirm" for those instead of a number.
-checked: 2026-12-16
+checked: 2026-12-16   # cloud prices from the providers' machine-readable price lists on this date
 
 models:
   claude-sonnet-5-5:
@@ -38,28 +38,35 @@ models:
     cache_write: 2.50
     verified: true
     source: Claude on Microsoft Foundry is billed at Anthropic's standard API rates via Microsoft Marketplace
-  foundry:gpt-5-mini:
-    input: null
-    output: null
-    verified: false
-    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/ (search returned no figures; price varies by deployment type)
+  foundry:gpt-5.4-mini:
+    input: 0.75
+    output: 4.50
+    cache_read: 0.075
+    verified: true
+    source: "Azure Retail Prices API (prices.azure.com), Foundry Models, meters '5.4 mini Inp/Opt/cd Inp Gl 1M Tokens', uksouth, Global standard. GPT-5 mini has no standard-rate meter listed, only priority processing."
   bedrock:claude-sonnet-5-5:
-    input: null
-    output: null
-    verified: false
-    source: https://aws.amazon.com/bedrock/pricing/ (partner pricing, set by AWS; not confirmed for Sonnet 5.5)
+    input: 2.20
+    output: 11.00
+    cache_read: 0.11
+    cache_write: 2.75        # 5-minute TTL; 1-hour TTL is 4.40
+    verified: true
+    source: "AWS Price List API, AmazonBedrockFoundationModels, eu-west-2 (London), Claude Sonnet 5.5, in-region 'Standard' meters, published 2026-12-16. Global endpoint: 2.00 / 10.00 / 0.10 / 2.50, same as the Anthropic API."
   bedrock:nova-pro:
-    input: null
-    output: null
-    verified: false
-    source: https://aws.amazon.com/bedrock/pricing/
+    input: 1.13
+    output: 4.52
+    verified: true
+    source: "AWS Price List API, AmazonBedrock, eu-west-2 (London), EUW2-NovaPro-input-tokens / output-tokens (0.00113 / 0.00452 per 1K tokens), published 2026-12-11"
 
 services:
+  bedrock-guardrails-content-filter:
+    usd_per_1k_text_units: 0.15   # 1 text unit = up to 1,000 characters; prompt attack is a content-filter category
+    verified: true
+    source: "AWS Price List API, AmazonBedrock eu-west-2, EUW2-Guardrail-ContentPolicyUnitsConsumed"
   bedrock-guardrails-sensitive-info:
-    usd_per_1k_text_units: 0.10   # 1 text unit = up to 1,000 characters
-    verified: false
-    source: third-party summaries of https://aws.amazon.com/bedrock/pricing/; AWS Dec 2024 announcement covers content filters at 0.15
-  bedrock-guardrails-prompt-attack:
-    usd_per_1k_text_units: 0.15   # content-filter policy
-    verified: false
-    source: https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-bedrock-guardrails-reduces-pricing-85-percent
+    usd_per_1k_text_units: 0.10
+    verified: true
+    source: "AWS Price List API, AmazonBedrock eu-west-2, EUW2-Guardrail-SensitiveInformationPolicyPaidUnitsConsumed"
+  azure-content-safety-text:
+    usd_per_1k_text_records: 0.375  # Prompt Shields is billed as Content Safety standard text records
+    verified: true
+    source: "Azure Retail Prices API, Content Safety, 'Standard Text Records', uksouth"

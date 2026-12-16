@@ -51,7 +51,7 @@ STAGES = {
         "pii_redaction": "Azure AI Language PII detection (or Presidio in a container)",
         "injection_screen": "Azure AI Content Safety Prompt Shields (document attacks)",
         "reviewer_model": "Claude Sonnet 5.5 on Microsoft Foundry (billed via Microsoft Marketplace)",
-        "auditor_model": "OpenAI model deployed on Foundry (e.g. a GPT-5 mini deployment) in a UK/EU region",
+        "auditor_model": "OpenAI model deployed on Foundry (e.g. a GPT-5.4 mini deployment) in a UK/EU region",
         "policy_gate": "same code, hosted on Azure Container Apps / Functions",
         "human_approval": "Teams Adaptive Card via Power Automate Approvals",
         "audit_log": "same chain, written to immutable Blob storage (WORM policy); Purview for data map",
@@ -86,12 +86,12 @@ def snazer(live: bool = True) -> Platform:
 def azure() -> Platform:
     if os.environ.get("AZURE_FOUNDRY_RESOURCE") and os.environ.get("AZURE_AI_PROJECT_ENDPOINT"):
         rev: LLM = AnthropicSdkLLM(_foundry_client(), os.environ.get("AZURE_CLAUDE_DEPLOYMENT", "claude-sonnet-5-5"))
-        aud: LLM = FoundryResponsesLLM(os.environ["AZURE_AI_PROJECT_ENDPOINT"], os.environ.get("AZURE_AUDITOR_DEPLOYMENT", "gpt-5-mini"))
+        aud: LLM = FoundryResponsesLLM(os.environ["AZURE_AI_PROJECT_ENDPOINT"], os.environ.get("AZURE_AUDITOR_DEPLOYMENT", "gpt-5.4-mini"))
         offline = False
     else:
-        rev, aud, offline = ScriptedLLM("offline:claude-sonnet-5-5@foundry"), ScriptedLLM("offline:gpt-5-mini@foundry"), True
+        rev, aud, offline = ScriptedLLM("offline:claude-sonnet-5-5@foundry"), ScriptedLLM("offline:gpt-5.4-mini@foundry"), True
     return Platform("azure", rev, aud, offline, STAGES["azure"],
-                    {"reviewer": "foundry:claude-sonnet-5-5", "auditor": "foundry:gpt-5-mini"})
+                    {"reviewer": "foundry:claude-sonnet-5-5", "auditor": "foundry:gpt-5.4-mini"})
 
 
 def bedrock() -> Platform:
