@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost by platform · Contract Review Desk</title><link rel="stylesheet" href="assets/site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap"><a class="mark" href="index.html">Contract Review Desk<small>Commercial · Non-disclosure agreements</small></a>
+<nav aria-label="Main"><a href="index.html">Matters</a><a href="cost.html" aria-current=page>Cost by platform</a><a href="governance.html">Governance</a><a href="https://github.com/Idris-Michael/contract-review-pipeline/blob/main/docs/REPORT.md">Technical report</a></nav></div></header>
+<main id="main" class="wrap"><p class="eyebrow">Measured tokens × sourced prices · prices checked 2026-12-16</p>
+<h1>Cost by platform</h1>
+<p class="lede">The same eight reviews, re-priced on each ecosystem's price list. The pipeline code, prompts, guardrails and evals do not change; only the two model connectors do.</p>
+<section class="platforms" aria-label="Mean model cost per NDA"><div class="pf"><div class="pf-h"><b>Snazer OS</b><span>Claude Sonnet 5.5 (Anthropic API) + Qwen 3.5 9B on a local GPU</span></div>
+<div class="pf-bar"><i style="width:70.8%"></i><span>$0.0217</span></div></div><div class="pf"><div class="pf-h"><b>Microsoft</b><span>Claude Sonnet 5.5 on Foundry + GPT-5.4 mini on Foundry (Global)</span></div>
+<div class="pf-bar"><i style="width:89.9%"></i><span>$0.0276</span></div></div><div class="pf"><div class="pf-h"><b>AWS</b><span>Claude Sonnet 5.5 on Bedrock, London in-region + Amazon Nova Pro</span></div>
+<div class="pf-bar"><i style="width:100.0%"></i><span>$0.0307</span></div></div></section>
+<table class="grid"><caption>Model cost per month</caption><thead><tr><th scope="col">Volume</th>
+<th scope="col" class="num">Snazer OS</th><th scope="col" class="num">Microsoft</th><th scope="col" class="num">AWS</th></tr></thead><tbody><tr><th scope='row'>220 NDAs a month</th><td class='num'>$4.78</td><td class='num'>$6.07</td><td class='num'>$6.75</td></tr><tr><th scope='row'>1,000 NDAs a month</th><td class='num'>$22</td><td class='num'>$28</td><td class='num'>$31</td></tr><tr><th scope='row'>10,000 NDAs a month</th><td class='num'>$217</td><td class='num'>$276</td><td class='num'>$307</td></tr></tbody></table>
+<div class="cols"><section><h2>What the difference buys</h2>
+<ul class="plain"><li><b>Snazer OS</b> is cheapest because the second opinion runs on the firm's own GPU: one of the two model calls involves no third party at all. It lacks enterprise identity and a UK residency pin for Claude.</li>
+<li><b>Microsoft</b> bills Claude at Anthropic's rates; the extra is the second model. It fits a firm already on Microsoft 365: approvals in Teams, documents in SharePoint, Purview over the data.</li>
+<li><b>AWS</b> costs most here because keeping Claude in London (in-region) carries a 10% premium over the global endpoint. It suits a multi-tenant product sold to other firms.</li></ul></section>
+<section><h2>Managed guardrails, if added</h2>
+<p>Checking each NDA's text (about 3 text units of 1,000 characters) with a managed filter adds roughly:</p>
+<ul class="plain"><li>AWS Bedrock Guardrails, prompt-attack and PII filters: $0.00075 per NDA</li>
+<li>Azure AI Content Safety (Prompt Shields): $0.00112 per NDA</li></ul>
+<p class="small">Snazer OS uses the in-process pattern screen at no cost.</p></section></div>
+<h2>How these figures are made</h2>
+<ul class="plain small"><li>Token counts are measured on every call in the live run (claude-sonnet-5-5 reviewer, qwen3.5-heretic:9b second model).</li>
+<li>The cloud second models are priced on the local model's token counts; their tokenisers count a little differently, so treat those as close estimates.</li>
+<li>Claude Code's own small helper call is excluded, because a direct API call does not make it.</li>
+<li>Lawyer time, not model cost, is the real saving, and it is not measured yet. A shadow period is how to measure it.</li></ul>
+<table class="grid prices"><caption>Prices used (USD per million tokens)</caption><thead><tr><th scope="col">Price key</th><th scope="col" class="num">Input</th><th scope="col" class="num">Output</th><th scope="col">Source</th></tr></thead>
+<tbody><tr><th scope='row'>claude-sonnet-5-5</th><td class='num'>$2.00</td><td class='num'>$10.00</td><td class='src'>Anthropic API list price (claude-api reference, cached 2026-11-03)</td></tr><tr><th scope='row'>local-ollama</th><td class='num'>$0.00</td><td class='num'>$0.00</td><td class='src'>No per-token charge. Real cost is the GPU, power and upkeep; see docs/REPORT.md section 7.</td></tr><tr><th scope='row'>foundry:claude-sonnet-5-5</th><td class='num'>$2.00</td><td class='num'>$10.00</td><td class='src'>Claude on Microsoft Foundry is billed at Anthropic&#x27;s standard API rates via Microsoft Marketplace</td></tr><tr><th scope='row'>foundry:gpt-5.4-mini</th><td class='num'>$0.75</td><td class='num'>$4.50</td><td class='src'>Azure Retail Prices API (prices.azure.com), Foundry Models, meters &#x27;5.4 mini Inp/Opt/cd Inp Gl 1M Tokens&#x27;, uksouth, Global standard. GPT-5 mini has no standard-rate meter listed, only priority processing.</td></tr><tr><th scope='row'>bedrock:claude-sonnet-5-5</th><td class='num'>$2.20</td><td class='num'>$11.00</td><td class='src'>AWS Price List API, AmazonBedrockFoundationModels, eu-west-2 (London), Claude Sonnet 5.5, in-region &#x27;Standard&#x27; meters, published 2026-12-16. Global endpoint: 2.00 / 10.00 / 0.10 / 2.50, same as the Anthropic API.</td></tr><tr><th scope='row'>bedrock:nova-pro</th><td class='num'>$1.13</td><td class='num'>$4.52</td><td class='src'>AWS Price List API, AmazonBedrock, eu-west-2 (London), EUW2-NovaPro-input-tokens / output-tokens (0.00113 / 0.00452 per 1K tokens), published 2026-12-11</td></tr></tbody></table></main>
+<footer class="wrap foot"><p>Synthetic contracts between fictional companies. Decision support only: a solicitor remains responsible for the advice.</p><p><a href="https://github.com/Idris-Michael/contract-review-pipeline">Source code and evals on GitHub</a></p></footer>
+</body></html>

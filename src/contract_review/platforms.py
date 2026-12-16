@@ -74,13 +74,21 @@ STAGES = {
 }
 
 
+# pricing.yaml keys per platform: who bills each model call. Used by `cr compare` and the portal.
+PRICE_KEYS = {
+    "snazer": {"reviewer": "claude-sonnet-5-5", "auditor": "local-ollama"},
+    "azure": {"reviewer": "foundry:claude-sonnet-5-5", "auditor": "foundry:gpt-5.4-mini"},
+    "bedrock": {"reviewer": "bedrock:claude-sonnet-5-5", "auditor": "bedrock:nova-pro"},
+}
+
+
 def snazer(live: bool = True) -> Platform:
     if live:
         rev, aud = ClaudeCliLLM("claude-sonnet-5-5"), OllamaLLM()
     else:
         rev, aud = ScriptedLLM("scripted-reviewer"), ScriptedLLM("scripted-auditor")
     return Platform("snazer", rev, aud, offline=not live, stages=STAGES["snazer"],
-                    price_keys={"reviewer": "claude-sonnet-5-5", "auditor": "local-ollama"})
+                    price_keys=PRICE_KEYS["snazer"])
 
 
 def azure() -> Platform:
@@ -91,7 +99,7 @@ def azure() -> Platform:
     else:
         rev, aud, offline = ScriptedLLM("offline:claude-sonnet-5-5@foundry"), ScriptedLLM("offline:gpt-5.4-mini@foundry"), True
     return Platform("azure", rev, aud, offline, STAGES["azure"],
-                    {"reviewer": "foundry:claude-sonnet-5-5", "auditor": "foundry:gpt-5.4-mini"})
+                    PRICE_KEYS["azure"])
 
 
 def bedrock() -> Platform:
@@ -104,7 +112,7 @@ def bedrock() -> Platform:
     else:
         rev, aud, offline = ScriptedLLM("offline:claude-sonnet-5-5@bedrock"), ScriptedLLM("offline:nova-pro@bedrock"), True
     return Platform("bedrock", rev, aud, offline, STAGES["bedrock"],
-                    {"reviewer": "bedrock:claude-sonnet-5-5", "auditor": "bedrock:nova-pro"})
+                    PRICE_KEYS["bedrock"])
 
 
 PLATFORMS = {"snazer": snazer, "azure": azure, "bedrock": bedrock}

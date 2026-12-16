@@ -1,4 +1,4 @@
-"""cr review | eval | compare | decide | verify-log"""
+"""cr review | eval | compare | site | decide | verify-log"""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from . import audit, evals
 from . import playbook as playbook_mod
 from .cost import load_prices, reprice
 from .pipeline import record_decision, review
-from .platforms import PLATFORMS, snazer
+from .platforms import PLATFORMS, PRICE_KEYS, snazer
 from .redact import redact
 from .render import to_html
 from .schema import Usage
@@ -55,8 +55,7 @@ def cmd_compare(a: argparse.Namespace) -> int:
     """Re-price the measured tokens of a live Snazer eval on each platform's price list."""
     res = json.loads(Path(a.eval_file).read_text(encoding="utf-8"))
     prices = load_prices()
-    targets = {"snazer (API billing)": {"reviewer": "claude-sonnet-5-5", "auditor": "local-ollama"},
-               "azure": PLATFORMS["azure"]().price_keys, "bedrock": PLATFORMS["bedrock"]().price_keys}
+    targets = {"snazer (API billing)": PRICE_KEYS["snazer"], "azure": PRICE_KEYS["azure"], "bedrock": PRICE_KEYS["bedrock"]}
     per = {k: [] for k in targets}
     for rv in res["reviews"]:
         usage = [Usage(**u) for u in rv["usage"]]
@@ -68,6 +67,14 @@ def cmd_compare(a: argparse.Namespace) -> int:
         unknown = sorted({k for _, u in vals for k in u})
         line = f"${sum(costs) / len(costs):.5f} per contract" if costs and not unknown else "to confirm: " + ", ".join(unknown)
         print(f"  {name:22s} {line}")
+    return 0
+
+
+def cmd_site(a: argparse.Namespace) -> int:
+    from .site import build  # imported here so the core CLI does not depend on the portal
+
+    written = build(Path(a.run), Path(a.out))
+    print(f"wrote {len(written)} files to {a.out}")
     return 0
 
 
@@ -98,6 +105,9 @@ def main(argv: list[str] | None = None) -> int:
             s.add_argument("--log", action="store_true", help="write eval runs to the audit log")
     c = sub.add_parser("compare")
     c.add_argument("eval_file")
+    st = sub.add_parser("site", help="build the static review portal from a recorded eval run")
+    st.add_argument("--run", default=str(ROOT / "demo" / "eval-snazer-run2.json"))
+    st.add_argument("--out", default=str(ROOT / "docs"))
     d = sub.add_parser("decide")
     d.add_argument("contract_id")
     d.add_argument("clause", type=int)
@@ -107,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser("verify-log")
     v.add_argument("--path")
     a = p.parse_args(argv)
-    return {"review": cmd_review, "eval": cmd_eval, "compare": cmd_compare, "decide": cmd_decide, "verify-log": cmd_verify}[a.cmd](a)
+    return {"review": cmd_review, "eval": cmd_eval, "compare": cmd_compare, "site": cmd_site, "decide": cmd_decide, "verify-log": cmd_verify}[a.cmd](a)
 
 
 if __name__ == "__main__":

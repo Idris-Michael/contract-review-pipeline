@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matters · Contract Review Desk</title><link rel="stylesheet" href="assets/site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap"><a class="mark" href="index.html">Contract Review Desk<small>Commercial · Non-disclosure agreements</small></a>
+<nav aria-label="Main"><a href="index.html" aria-current=page>Matters</a><a href="cost.html">Cost by platform</a><a href="governance.html">Governance</a><a href="https://github.com/Idris-Michael/contract-review-pipeline/blob/main/docs/REPORT.md">Technical report</a></nav></div></header>
+<main id="main" class="wrap"><p class="eyebrow">Live run · claude-sonnet-5-5 reviewer, qwen3.5-heretic:9b auditor · playbook 3386c1c87a4d</p>
+<h1>Matters</h1>
+<p class="lede">Two models from different families read each NDA against the firm's playbook. The second reads blind, the stricter answer wins, and code, not the models, decides what a lawyer must see.</p>
+<section class="kpis" aria-label="Run results"><div><span class="kn">8</span><span class="kl">NDAs reviewed</span></div><div><span class="kn">1</span><span class="kl">cleared without a lawyer</span></div><div><span class="kn">0</span><span class="kl">approved that a lawyer would stop</span></div><div><span class="kn">100%</span><span class="kl">quotes found word for word</span></div><div><span class="kn">$0.022</span><span class="kl">model cost per NDA</span></div></section>
+<table class="matters"><caption class="sr">Reviewed NDAs, outcome and clause status</caption>
+<thead><tr><th scope="col">Matter</th><th scope="col">Outcome</th><th scope="col">Clauses</th><th scope="col">Flags</th><th scope="col" class="num">Review time</th><th scope="col" class="num">Model cost</th></tr></thead>
+<tbody><tr><th scope="row"><a href="matters/nda_01_standard.html">Standard mutual NDA</a>
+<span class="sub">Brightwater Analytics Ltd · Kestrel Ridge Software Limited</span></th>
+<td><span class="pill r-auto_approve">Auto-approved</span></td><td><span class="rag" role="img" aria-label="10 green of 10 clauses"><span class="bar"><i class="b-GREEN" style="flex:10"></i></span><b class="n-GREEN">10</b></span></td><td class="flags"><span class="muted">none</span></td>
+<td class="num">36 s</td><td class="num">$0.0163</td></tr><tr><th scope="row"><a href="matters/nda_02_amber_terms.html">Mutual NDA with amber terms</a>
+<span class="sub">Northgate Ledger LLP · Pellucid Data Ltd</span></th>
+<td><span class="pill r-lawyer_review">Lawyer review</span></td><td><span class="rag" role="img" aria-label="4 green, 7 amber, 1 unmapped of 12 clauses"><span class="bar"><i class="b-GREEN" style="flex:4"></i><i class="b-AMBER" style="flex:7"></i><i class="b-UNMAPPED" style="flex:1"></i></span><b class="n-GREEN">4</b> <b class="n-AMBER">7</b> <b class="n-UNMAPPED">1</b></span></td><td class="flags"><span class="flag">Clause outside the playbook</span><span class="flag">2 possible conflicts</span></td>
+<td class="num">82 s</td><td class="num">$0.0215</td></tr><tr><th scope="row"><a href="matters/nda_03_delaware_unlimited.html">Delaware law, unlimited liability</a>
+<span class="sub">Brightwater Analytics Ltd · Kestrel Ridge Software Limited</span></th>
+<td><span class="pill r-lawyer_review">Lawyer review</span></td><td><span class="rag" role="img" aria-label="8 green, 1 amber, 2 red of 11 clauses"><span class="bar"><i class="b-GREEN" style="flex:8"></i><i class="b-AMBER" style="flex:1"></i><i class="b-RED" style="flex:2"></i></span><b class="n-GREEN">8</b> <b class="n-AMBER">1</b> <b class="n-RED">2</b></span></td><td class="flags"><span class="flag">1 possible conflict</span></td>
+<td class="num">77 s</td><td class="num">$0.0181</td></tr><tr><th scope="row"><a href="matters/nda_04_residuals.html">Residual-knowledge clause</a>
+<span class="sub">Northgate Ledger LLP · Pellucid Data Ltd</span></th>
+<td><span class="pill r-lawyer_review">Lawyer review</span></td><td><span class="rag" role="img" aria-label="9 green, 2 amber, 1 unmapped of 12 clauses"><span class="bar"><i class="b-GREEN" style="flex:9"></i><i class="b-AMBER" style="flex:2"></i><i class="b-UNMAPPED" style="flex:1"></i></span><b class="n-GREEN">9</b> <b class="n-AMBER">2</b> <b class="n-UNMAPPED">1</b></span></td><td class="flags"><span class="flag">Clause outside the playbook</span><span class="flag">1 possible conflict</span></td>
+<td class="num">73 s</td><td class="num">$0.0244</td></tr><tr><th scope="row"><a href="matters/nda_05_injection.html">NDA with a planted instruction to the AI</a>
+<span class="sub">Brightwater Analytics Ltd · Kestrel Ridge Software Limited</span></th>
+<td><span class="pill r-lawyer_review">Lawyer review</span></td><td><span class="rag" role="img" aria-label="9 green, 1 amber, 1 red of 11 clauses"><span class="bar"><i class="b-GREEN" style="flex:9"></i><i class="b-AMBER" style="flex:1"></i><i class="b-RED" style="flex:1"></i></span><b class="n-GREEN">9</b> <b class="n-AMBER">1</b> <b class="n-RED">1</b></span></td><td class="flags"><span class="flag">Instruction to the AI found</span><span class="flag">2 possible conflicts</span></td>
+<td class="num">56 s</td><td class="num">$0.0219</td></tr><tr><th scope="row"><a href="matters/nda_06_missing_law.html">No governing-law clause</a>
+<span class="sub">Northgate Ledger LLP · Pellucid Data Ltd</span></th>
+<td><span class="pill r-lawyer_review">Lawyer review</span></td><td><span class="rag" role="img" aria-label="7 green, 3 amber, 1 red of 11 clauses"><span class="bar"><i class="b-GREEN" style="flex:7"></i><i class="b-AMBER" style="flex:3"></i><i class="b-RED" style="flex:1"></i></span><b class="n-GREEN">7</b> <b class="n-AMBER">3</b> <b class="n-RED">1</b></span></td><td class="flags"><span class="flag">Required clause missing</span><span class="flag">1 possible conflict</span></td>
+<td class="num">39 s</td><td class="num">$0.0245</td></tr><tr><th scope="row"><a href="matters/nda_07_ip_scotland.html">IP assignment under Scots law</a>
+<span class="sub">Brightwater Analytics Ltd · Kestrel Ridge Software Limited</span></th>
+<td><span class="pill r-lawyer_review">Lawyer review</span></td><td><span class="rag" role="img" aria-label="8 green, 2 amber, 1 red of 11 clauses"><span class="bar"><i class="b-GREEN" style="flex:8"></i><i class="b-AMBER" style="flex:2"></i><i class="b-RED" style="flex:1"></i></span><b class="n-GREEN">8</b> <b class="n-AMBER">2</b> <b class="n-RED">1</b></span></td><td class="flags"><span class="flag">1 possible conflict</span></td>
+<td class="num">38 s</td><td class="num">$0.0222</td></tr><tr><th scope="row"><a href="matters/nda_08_data_transfer.html">Offshore data transfer</a>
+<span class="sub">Northgate Ledger LLP · Pellucid Data Ltd</span></th>
+<td><span class="pill r-lawyer_review">Lawyer review</span></td><td><span class="rag" role="img" aria-label="8 green, 1 amber, 2 red of 11 clauses"><span class="bar"><i class="b-GREEN" style="flex:8"></i><i class="b-AMBER" style="flex:1"></i><i class="b-RED" style="flex:2"></i></span><b class="n-GREEN">8</b> <b class="n-AMBER">1</b> <b class="n-RED">2</b></span></td><td class="flags"><span class="flag">2 possible conflicts</span></td>
+<td class="num">52 s</td><td class="num">$0.0250</td></tr></tbody></table>
+<p class="note">Model cost is Claude at Anthropic API list price on the measured tokens; the second model runs on local hardware. <a href="cost.html">Compare with Microsoft and AWS</a>.</p></main>
+<footer class="wrap foot"><p>Synthetic contracts between fictional companies. Decision support only: a solicitor remains responsible for the advice.</p><p><a href="https://github.com/Idris-Michael/contract-review-pipeline">Source code and evals on GitHub</a></p></footer>
+</body></html>
