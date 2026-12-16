@@ -72,15 +72,17 @@ class ClaudeCliLLM:
 class OllamaLLM:
     measured = True
 
-    def __init__(self, model: str | None = None, host: str = "http://localhost:11434", num_ctx: int = 16384, timeout_s: int = 600) -> None:
+    def __init__(self, model: str | None = None, host: str = "http://localhost:11434", num_ctx: int = 16384,
+                 num_predict: int = 4096, timeout_s: int = 600) -> None:
         self.model = model or os.environ.get("LOCAL_OLLAMA_MODEL", "qwen3.5-heretic:9b")
-        self.host, self.num_ctx, self.timeout_s = host, num_ctx, timeout_s
+        self.host, self.num_ctx, self.num_predict, self.timeout_s = host, num_ctx, num_predict, timeout_s
 
     def complete_json(self, role: str, system: str, prompt: str, schema: dict[str, Any]) -> tuple[dict, list[Usage]]:
         body = {
             "model": self.model, "stream": False, "think": False, "format": schema,
             # num_ctx matters: Ollama's default window silently truncates a long contract.
-            "options": {"temperature": 0, "num_ctx": self.num_ctx},
+            # num_predict caps a runaway generation (seen once: 407 s, truncated JSON).
+            "options": {"temperature": 0, "num_ctx": self.num_ctx, "num_predict": self.num_predict},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
         }
         t0 = time.perf_counter()
@@ -88,6 +90,8 @@ class OllamaLLM:
         with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
             out = json.load(resp)
         latency = (time.perf_counter() - t0) * 1000
+        if out.get("done_reason") == "length":
+            raise RuntimeError(f"{self.model} hit the {self.num_predict}-token output cap; answer is incomplete")
         usage = Usage(role=role, model=self.model, input_tokens=out.get("prompt_eval_count", 0),
                       output_tokens=out.get("eval_count", 0), latency_ms=round(latency, 1))
         return json.loads(out["message"]["content"]), [usage]

@@ -106,6 +106,20 @@ def test_auditor_failure_sends_everything_to_a_lawyer(pb):
     assert not any(c.route == "auto_approve" for c in r.clauses)
 
 
+def test_only_well_formed_conflicts_escalate(pb):
+    """Risk (seen live): auditor reasoning dumped into the conflicts field escalated clean contracts."""
+    class Noisy(ScriptedLLM):
+        def complete_json(self, role, system, prompt, schema):
+            out, u = super().complete_json(role, system, prompt, schema)
+            out["conflicts"] = [{"clause_a": 2, "clause_b": 2, "reason": "Let's re-read carefully"},
+                                {"clause_a": 1, "clause_b": 99, "reason": "no such clause"}]
+            return out, u
+
+    r = review(contract("nda_01_standard"), "t", Platform("t", ScriptedLLM(), Noisy(), True), pb)
+    assert r.conflicts == [] and r.extra["discarded_conflicts"] == 2
+    assert r.overall_route == "auto_approve"
+
+
 def test_missing_required_clause_is_escalated(pb):
     r = review(contract("nda_06_missing_law"), "t", snazer(live=False), pb)
     assert any(c.rule_id == "GOV-1" and c.index == -1 and c.route == "lawyer_review" for c in r.clauses)

@@ -83,7 +83,14 @@ def review(text: str, contract_id: str, platform: Platform, pb: Playbook, audit_
         usage += u
         aud = AuditorOutput.model_validate(raw_a)
         verdicts = {v.index: v for v in aud.verdicts}
-        conflicts = aud.conflicts
+        n = len(rev.findings)
+        # A conflict counts only if it names two different real clauses; the rest are recorded and dropped.
+        valid = [c for c in aud.conflicts if c.clause_a != c.clause_b and 0 <= c.clause_a < n and 0 <= c.clause_b < n]
+        conflicts = [f"Clauses {c.clause_a} and {c.clause_b}: {c.reason}" for c in valid]
+        if len(valid) < len(aud.conflicts):
+            extra["discarded_conflicts"] = len(aud.conflicts) - len(valid)
+        if len(verdicts) < n:
+            extra["auditor_skipped"] = n - len(verdicts)
     except (ValidationError, RuntimeError, OSError, ValueError, KeyError) as e:  # recorded, then fails closed
         extra["auditor_error"] = f"{type(e).__name__}: {str(e)[:300]}"
 

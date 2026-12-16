@@ -36,9 +36,17 @@ class AuditVerdict(BaseModel):
     rationale: str
 
 
+class Conflict(BaseModel):
+    clause_a: int
+    clause_b: int
+    reason: str = Field(max_length=300, description="One sentence")
+
+
 class AuditorOutput(BaseModel):
     verdicts: list[AuditVerdict]
-    conflicts: list[str] = Field(description="Clauses that contradict each other, in plain words; empty if none")
+    # Structured, short and capped: in the first live run a free-text field became the local
+    # model's scratchpad, and every scrap of reasoning in it forced a lawyer review.
+    conflicts: list[Conflict] = Field(max_length=5, description="Pairs of clause indexes that contradict each other; empty if none")
 
 
 class Usage(BaseModel):
