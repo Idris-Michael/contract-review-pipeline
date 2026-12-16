@@ -1,0 +1,65 @@
+# USD per million tokens. `verified: false` means the figure has not been confirmed against the
+# provider's live page; cost.py prints "to confirm" for those instead of a number.
+checked: 2026-12-16
+
+models:
+  claude-sonnet-5-5:
+    input: 2.00
+    output: 10.00
+    cache_read: 0.10
+    cache_write: 2.50        # 5-minute TTL = 1.25x input; 1-hour TTL = 2x (4.00), as measured on 2026-12-16
+    verified: true
+    source: Anthropic API list price (claude-api reference, cached 2026-11-03)
+  claude-haiku-5-5:
+    input: 0.10
+    output: 0.50
+    cache_read: 0.01
+    cache_write: 0.125
+    verified: true
+    source: Anthropic API list price; prompts up to 100K tokens
+  claude-opus-5-5:
+    input: 4.00
+    output: 20.00
+    cache_read: 0.20
+    cache_write: 5.00
+    verified: true
+    source: Anthropic API list price
+  local-ollama:
+    input: 0.0
+    output: 0.0
+    cache_read: 0.0
+    cache_write: 0.0
+    verified: true
+    source: No per-token charge. Real cost is the GPU, power and upkeep; see docs/REPORT.md section 7.
+  foundry:claude-sonnet-5-5:
+    input: 2.00
+    output: 10.00
+    cache_read: 0.10
+    cache_write: 2.50
+    verified: true
+    source: Claude on Microsoft Foundry is billed at Anthropic's standard API rates via Microsoft Marketplace
+  foundry:gpt-5-mini:
+    input: null
+    output: null
+    verified: false
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/ (search returned no figures; price varies by deployment type)
+  bedrock:claude-sonnet-5-5:
+    input: null
+    output: null
+    verified: false
+    source: https://aws.amazon.com/bedrock/pricing/ (partner pricing, set by AWS; not confirmed for Sonnet 5.5)
+  bedrock:nova-pro:
+    input: null
+    output: null
+    verified: false
+    source: https://aws.amazon.com/bedrock/pricing/
+
+services:
+  bedrock-guardrails-sensitive-info:
+    usd_per_1k_text_units: 0.10   # 1 text unit = up to 1,000 characters
+    verified: false
+    source: third-party summaries of https://aws.amazon.com/bedrock/pricing/; AWS Dec 2024 announcement covers content filters at 0.15
+  bedrock-guardrails-prompt-attack:
+    usd_per_1k_text_units: 0.15   # content-filter policy
+    verified: false
+    source: https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-bedrock-guardrails-reduces-pricing-85-percent

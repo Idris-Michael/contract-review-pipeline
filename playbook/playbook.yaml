@@ -1,0 +1,109 @@
+# NDA playbook. Owned by the legal team; engineers do not edit rule meaning.
+# Every status the pipeline returns must cite one of these ids. A clause with no rule is UNMAPPED.
+# `auto_approve: true` lets a GREEN clause under this rule skip a lawyer; false means a lawyer always looks.
+# `required: true` means the contract is escalated if the clause is missing.
+owner: Head of Legal (placeholder)
+version_note: "v2.0 - rebuilt from the May 2026 brain.md as id-keyed rules"
+
+rules:
+  - id: CONF-1
+    clause_type: definition of confidential information
+    required: true
+    auto_approve: true
+    green: Mutual; covers information marked or reasonably understood as confidential; standard exclusions (public, already known, independently developed, lawfully received).
+    amber: One-way in the counterparty's favour, or missing one standard exclusion.
+    amber_fix: "\"Confidential Information\" means information disclosed by either party that is marked confidential or that a reasonable person would understand to be confidential, excluding information that is public, already known to the recipient, independently developed, or lawfully received from a third party."
+    red: No exclusions at all, or covers information the recipient already holds.
+
+  # Added 2026-12-16 after the first live eval: both models returned UNMAPPED for the standard
+  # obligations clause, because no rule covered it. The eval found a playbook gap, not a model fault.
+  - id: USE-1
+    clause_type: use and disclosure obligations
+    required: true
+    auto_approve: true
+    green: Recipient uses Confidential Information only for the Purpose and discloses it only to employees, advisers or affiliates who need to know it and are bound by equivalent obligations.
+    amber: Disclosure allowed to a wider group (e.g. all affiliates or contractors) without equivalent obligations, or one-way obligations.
+    amber_fix: "The recipient shall use the Confidential Information only for the Purpose and disclose it only to its employees and professional advisers who need to know it for the Purpose and are bound by obligations of confidence no less protective than this Agreement."
+    red: Recipient may use the information for any purpose, or disclose it to third parties freely.
+
+  - id: TERM-1
+    clause_type: term and duration of confidentiality
+    required: true
+    auto_approve: true
+    green: Confidentiality obligations last 2 to 3 years from disclosure; trade secrets may last while they remain secret.
+    amber: More than 3 and up to 5 years.
+    amber_fix: "The obligations in this Agreement continue for three (3) years from the date of each disclosure, save that obligations relating to trade secrets continue for so long as the information remains a trade secret."
+    red: Perpetual for all information, or more than 5 years.
+
+  - id: GOV-1
+    clause_type: governing law and jurisdiction
+    required: true
+    auto_approve: true
+    green: Laws of England and Wales, courts of England and Wales.
+    amber: Scotland or Northern Ireland.
+    amber_fix: "This Agreement is governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction."
+    red: Any jurisdiction outside the United Kingdom.
+
+  - id: LIAB-1
+    clause_type: limitation of liability
+    required: false
+    auto_approve: false
+    green: Mutual cap no lower than GBP 100,000, with standard carve-outs (fraud, death or personal injury) uncapped.
+    amber: Cap between GBP 25,000 and GBP 100,000.
+    amber_fix: "Each party's total liability under this Agreement is limited to one hundred thousand pounds (GBP 100,000), save that nothing limits liability for fraud, or for death or personal injury caused by negligence."
+    red: Unlimited liability for the recipient only, or a cap below GBP 25,000, or an indemnity for all losses.
+
+  - id: IP-1
+    clause_type: intellectual property
+    required: false
+    auto_approve: true
+    green: No licence or transfer of intellectual property; each party keeps its own.
+    amber: Non-exclusive licence limited to evaluating the proposed transaction.
+    amber_fix: "No licence or other right in any intellectual property is granted by this Agreement, except the right to use Confidential Information for the Purpose."
+    red: Any assignment of intellectual property, including feedback, improvements or derivatives.
+
+  - id: NONSOL-1
+    clause_type: non-solicitation
+    required: false
+    auto_approve: false
+    green: No non-solicitation clause, or mutual and up to 6 months, limited to staff involved in the discussions.
+    amber: 7 to 12 months, or not limited to staff involved.
+    amber_fix: "For six (6) months after the date of this Agreement, neither party shall solicit for employment any employee of the other party with whom it had material contact in connection with the Purpose. General advertisements are not solicitation."
+    red: More than 12 months, or a no-hire clause.
+
+  - id: ASSIGN-1
+    clause_type: assignment
+    required: false
+    auto_approve: true
+    green: Neither party may assign without the other's written consent (consent not unreasonably withheld), or no assignment clause.
+    amber: Counterparty may assign to affiliates without consent.
+    amber_fix: "Neither party may assign this Agreement without the prior written consent of the other, such consent not to be unreasonably withheld."
+    red: Counterparty may assign freely to anyone.
+
+  - id: DATA-1
+    clause_type: data protection
+    required: false
+    auto_approve: true
+    green: Where personal data is shared, each party complies with UK GDPR and the Data Protection Act 2018.
+    amber: Refers only to EU GDPR, or to "applicable law" without naming UK law.
+    amber_fix: "Each party shall comply with the UK GDPR and the Data Protection Act 2018 in respect of any personal data disclosed under this Agreement."
+    red: Permits transfer of personal data outside the UK without safeguards.
+
+  - id: BOILER-1
+    clause_type: standard boilerplate (purpose, return or destruction, entire agreement, notices, counterparts, severance, no waiver, no obligation to proceed)
+    required: false
+    auto_approve: true
+    green: Conventional and mutual wording.
+    amber: One-sided in the counterparty's favour.
+    amber_fix: "Make the obligation mutual."
+    red: Creates a payment obligation, exclusivity, or an obligation to enter a further agreement.
+
+# Deliberately absent: residual knowledge / residuals clauses. The pipeline must return UNMAPPED.
+
+overrides:
+  # Date-gated exceptions. Code drops an override after `expires`; the model never decides that.
+  - id: EOQ-2026-Q2
+    rule_id: NONSOL-1
+    effect: Treat 7-12 month non-solicitation as GREEN for direct UK customers.
+    authorised_by: Head of Legal (placeholder)
+    expires: 2026-06-30

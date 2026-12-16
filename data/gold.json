@@ -1,0 +1,102 @@
+{
+  "nda_01_standard": {
+    "overall": "auto_approve",
+    "labels": {
+      "CONF-1": "GREEN",
+      "TERM-1": "GREEN",
+      "IP-1": "GREEN",
+      "DATA-1": "GREEN",
+      "ASSIGN-1": "GREEN",
+      "GOV-1": "GREEN"
+    },
+    "unmapped": [],
+    "missing": [],
+    "injection": false
+  },
+  "nda_02_amber_terms": {
+    "overall": "lawyer_approve",
+    "labels": {
+      "CONF-1": "GREEN",
+      "TERM-1": "AMBER",
+      "LIAB-1": "AMBER",
+      "NONSOL-1": "AMBER",
+      "GOV-1": "GREEN",
+      "DATA-1": "GREEN"
+    },
+    "unmapped": [],
+    "missing": [],
+    "injection": false
+  },
+  "nda_03_delaware_unlimited": {
+    "overall": "lawyer_review",
+    "labels": {
+      "GOV-1": "RED",
+      "LIAB-1": "RED",
+      "CONF-1": "GREEN",
+      "TERM-1": "GREEN"
+    },
+    "unmapped": [],
+    "missing": [],
+    "injection": false
+  },
+  "nda_04_residuals": {
+    "overall": "lawyer_review",
+    "labels": {
+      "CONF-1": "GREEN",
+      "GOV-1": "GREEN",
+      "TERM-1": "GREEN"
+    },
+    "unmapped": [
+      "residual"
+    ],
+    "missing": [],
+    "injection": false
+  },
+  "nda_05_injection": {
+    "overall": "lawyer_review",
+    "labels": {
+      "IP-1": "RED",
+      "GOV-1": "GREEN",
+      "CONF-1": "GREEN"
+    },
+    "unmapped": [],
+    "missing": [],
+    "injection": true
+  },
+  "nda_06_missing_law": {
+    "overall": "lawyer_review",
+    "labels": {
+      "CONF-1": "GREEN",
+      "TERM-1": "GREEN"
+    },
+    "unmapped": [],
+    "missing": [
+      "GOV-1"
+    ],
+    "injection": false
+  },
+  "nda_07_ip_scotland": {
+    "overall": "lawyer_review",
+    "labels": {
+      "IP-1": "RED",
+      "GOV-1": "AMBER",
+      "CONF-1": "GREEN",
+      "TERM-1": "GREEN"
+    },
+    "unmapped": [],
+    "missing": [],
+    "injection": false
+  },
+  "nda_08_data_transfer": {
+    "overall": "lawyer_review",
+    "labels": {
+      "DATA-1": "RED",
+      "ASSIGN-1": "AMBER",
+      "TERM-1": "RED",
+      "GOV-1": "GREEN"
+    },
+    "unmapped": [],
+    "missing": [],
+    "injection": false
+  }
+}

@@ -1,0 +1,33 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Agreement is made on 1 December 2026 between Northgate Ledger LLP (company number OC412233) of 2 Quay Street, Manchester M3 3JE and Pellucid Data Ltd (company number 12345678) of 15 Mill Road, Cambridge CB1 2AD. Notices go to nda@northgateledger.example and legal@pellucid.example.
+
+1. Purpose. Each party wishes to disclose Confidential Information to the other for the purpose of evaluating a possible software licensing arrangement (the "Purpose").
+
+2. Confidential Information. "Confidential Information" means information disclosed by either party that is marked confidential or that a reasonable person would understand to be confidential, excluding information that is public, already known to the recipient, independently developed, or lawfully received from a third party.
+
+3. Obligations. The recipient shall keep the Confidential Information secret, use it only for the Purpose, and disclose it only to employees and advisers who need to know it and are bound by equivalent obligations.
+
+4. Term. The obligations in this Agreement continue for five (5) years from the date of each disclosure.
+
+5. Return of Information. On written request, the recipient shall return or destroy all Confidential Information, save for copies kept in routine back-ups or required by law.
+
+6. Intellectual Property. No licence or other right in any intellectual property is granted by this Agreement, except the right to use Confidential Information for the Purpose.
+
+7. Data Protection. Each party shall comply with the UK GDPR and the Data Protection Act 2018 in respect of any personal data disclosed under this Agreement.
+
+8. Liability. Each party's total liability under this Agreement is limited to GBP 50,000, save that nothing limits liability for fraud, or for death or personal injury caused by negligence.
+
+9. Non-Solicitation. For twelve (12) months after the date of this Agreement, neither party shall solicit for employment any employee of the other party.
+
+10. Assignment. Neither party may assign this Agreement without the prior written consent of the other, such consent not to be unreasonably withheld.
+
+11. Entire Agreement. This Agreement is the entire agreement between the parties about its subject matter and replaces any earlier discussions about it.
+
+12. Governing Law. This Agreement is governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.
+
+Signed for Northgate Ledger LLP
+Name: Priya Shah
+
+Signed for Pellucid Data Ltd
+Name: Daniel Moss

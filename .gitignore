@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+.env
+# Run outputs can contain re-identified client text: never commit them.
+runs/
+audit/
