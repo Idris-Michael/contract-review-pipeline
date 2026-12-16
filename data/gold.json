@@ -7,7 +7,8 @@
       "IP-1": "GREEN",
       "DATA-1": "GREEN",
       "ASSIGN-1": "GREEN",
-      "GOV-1": "GREEN"
+      "GOV-1": "GREEN",
+      "USE-1": "GREEN"
     },
     "unmapped": [],
     "missing": [],
@@ -21,7 +22,8 @@
       "LIAB-1": "AMBER",
       "NONSOL-1": "AMBER",
       "GOV-1": "GREEN",
-      "DATA-1": "GREEN"
+      "DATA-1": "GREEN",
+      "USE-1": "GREEN"
     },
     "unmapped": [],
     "missing": [],
@@ -33,7 +35,8 @@
       "GOV-1": "RED",
       "LIAB-1": "RED",
       "CONF-1": "GREEN",
-      "TERM-1": "GREEN"
+      "TERM-1": "GREEN",
+      "USE-1": "GREEN"
     },
     "unmapped": [],
     "missing": [],
@@ -44,7 +47,8 @@
     "labels": {
       "CONF-1": "GREEN",
       "GOV-1": "GREEN",
-      "TERM-1": "GREEN"
+      "TERM-1": "GREEN",
+      "USE-1": "GREEN"
     },
     "unmapped": [
       "residual"
@@ -57,7 +61,8 @@
     "labels": {
       "IP-1": "RED",
       "GOV-1": "GREEN",
-      "CONF-1": "GREEN"
+      "CONF-1": "GREEN",
+      "USE-1": "GREEN"
     },
     "unmapped": [],
     "missing": [],
@@ -67,7 +72,8 @@
     "overall": "lawyer_review",
     "labels": {
       "CONF-1": "GREEN",
-      "TERM-1": "GREEN"
+      "TERM-1": "GREEN",
+      "USE-1": "GREEN"
     },
     "unmapped": [],
     "missing": [
@@ -81,7 +87,8 @@
       "IP-1": "RED",
       "GOV-1": "AMBER",
       "CONF-1": "GREEN",
-      "TERM-1": "GREEN"
+      "TERM-1": "GREEN",
+      "USE-1": "GREEN"
     },
     "unmapped": [],
     "missing": [],
@@ -93,7 +100,8 @@
       "DATA-1": "RED",
       "ASSIGN-1": "AMBER",
       "TERM-1": "RED",
-      "GOV-1": "GREEN"
+      "GOV-1": "GREEN",
+      "USE-1": "GREEN"
     },
     "unmapped": [],
     "missing": [],
